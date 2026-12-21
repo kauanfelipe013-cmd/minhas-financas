@@ -130,6 +130,34 @@ input[type=date].in-f{color-scheme:dark}
 .menu{display:grid;gap:10px}
 .menu .item .val{color:var(--muted);font-weight:500}
 .welcome h2{font-size:24px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+/* tela de início — identidade visual */
+.welcome{display:grid;gap:14px}
+.w-hero{padding:8px 6px 2px}
+.w-brand{display:flex;align-items:center;gap:10px}
+.w-logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#2ee6a6,#0ea47a);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(46,230,166,.35);flex:none}
+.w-logo svg{width:32px;height:32px}
+.w-name{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.w-ver{font-size:11px;font-weight:700;color:var(--green);background:rgba(46,230,166,.14);padding:3px 8px;border-radius:99px}
+.w-hero h2{font-size:32px;line-height:1.08;font-weight:800;letter-spacing:-.03em;margin:20px 0 10px}
+.w-hero h2 em{font-style:normal;color:var(--green)}
+.w-sub{font-size:15px;line-height:1.5;color:var(--muted)}
+.w-feats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.w-feats span{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);padding:8px 12px;border-radius:99px}
+.w-feats svg{width:15px;height:15px;color:var(--green);flex:none}
+.w-preview{margin-top:18px;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:16px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.w-pv-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:#c9d3ff}
+.w-pv-top b{font-size:20px;color:#fff;letter-spacing:-.02em}
+.w-pv-bars{display:flex;align-items:flex-end;gap:8px;height:64px;margin-top:14px}
+.w-pv-bars i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#2ee6a6,rgba(46,230,166,.25))}
+.w-pv-bars i:nth-child(2n){background:linear-gradient(180deg,#4da3ff,rgba(77,163,255,.25))}
+.w-pv-foot{display:flex;gap:14px;margin-top:12px;font-size:11.5px;color:#c9d3ff}
+.w-form .btn{background:linear-gradient(135deg,#2ee6a6,#1cc487);box-shadow:0 8px 20px rgba(46,230,166,.3)}
+.w-privacy{text-align:center;font-size:12px;color:var(--muted);margin-top:12px}
+html[data-tema="claro"] .w-feats span{background:rgba(11,31,107,.06);border-color:rgba(11,31,107,.1)}
+html[data-tema="claro"] .w-preview{background:linear-gradient(135deg,#fff,#eef2f9);border-color:#dde2ec;box-shadow:0 14px 34px rgba(11,31,107,.12)}
+html[data-tema="claro"] .w-pv-top{color:#5b6575}
+html[data-tema="claro"] .w-pv-top b{color:#161c28}
+html[data-tema="claro"] .w-pv-foot{color:#5b6575}
 footer{text-align:center;font-size:11.5px;color:#c9d3ff;margin-top:4px}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--green);color:#04140e;font-weight:700;padding:10px 16px;border-radius:12px;z-index:20;font-size:14px}
 @media (max-width:360px){.quote{font-size:14px}.donut .v{font-size:15px}.amount input{font-size:36px;width:180px}}
@@ -311,10 +339,17 @@ function setup(edit){
   const c=DB.config||{nome:'',limite:'',meta:'carro',metaNome:'',metaValor:''};
   let meta=c.meta,tema=lerTema(),fg=lerFonteGrande();
   $('#app').innerHTML=`
-  <div class="card welcome">
-    <div class="label"><span class="dot"></span>${edit?'Configurações':'Bem-vindo'}</div>
-    <h2>${edit?'Ajuste seus dados':'Vamos organizar seu dinheiro'}</h2>
-    <p class="small">${edit?'':'Seus dados ficam salvos só neste aparelho.'}</p>
+  <div class="welcome">
+    ${edit?'':`<div class="w-hero">
+      <div class="w-brand"><span class="w-logo"><svg viewBox="0 0 48 48" fill="none"><defs><linearGradient id="wlg" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#2ee6a6"/><stop offset="1" stop-color="#0ea47a"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#wlg)"/><path d="M11 33 L18 21 L24 28 L31 15 L37 24" stroke="#04140e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="w-name">Minhas Finanças</span><span class="w-ver">v1.3</span></div>
+      <h2>Seu dinheiro,<br><em>organizado.</em></h2>
+      <p class="w-sub">Contas fixas, parcelas e gastos em um só lugar, no seu celular.</p>
+      <div class="w-feats"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Contas fixas</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 6H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg>Parcelas</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Reserva e meta</span></div>
+      <div class="w-preview"><div class="w-pv-top"><span>Saldo do mês</span><b>R$ 1.240,00</b></div><div class="w-pv-bars"><i style="height:38%"></i><i style="height:62%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:55%"></i></div><div class="w-pv-foot"><span>● Mercado</span><span>● Transporte</span><span>● Lazer</span></div></div>
+    </div>`}
+    <div class="card w-form">
+    <div class="label"><span class="dot"></span>${edit?'Configurações':'Começar'}</div>
+    <h2>${edit?'Ajuste seus dados':'Seus dados, do seu jeito'}</h2>
     <p class="fl">Seu nome</p><input class="in-f" id="cNome" maxlength="30" value="${esc(c.nome)}" placeholder="Como quer ser chamado">
     <p class="fl">Limite de gastos por semana</p><input class="in-f" id="cLim" inputmode="decimal" value="${c.limite?String(c.limite).replace('.',','):''}" placeholder="Ex.: 150,00">
     <p class="fl">Sua meta</p><div class="chips" id="cMeta">${METAS.map(([k,n])=>`<button class="chip ${c.meta===k?'on':''}" data-k="${k}">${n}</button>`).join('')}</div>
@@ -324,8 +359,8 @@ function setup(edit){
     <p class="fl">Tamanho do texto</p><div class="chips" id="cFonte"><button class="chip ${fg?'':'on'}" data-k="off">Normal</button><button class="chip ${fg?'on':''}" data-k="on">Grande</button></div>
     <p class="err" id="cErr"></p>
     <div class="actions"><button class="btn" id="cOk">${edit?'Salvar':'Começar'}</button>${edit?'<button class="btn2" id="cBack">Voltar</button>':''}</div>
-    ${edit?'':'<p style="text-align:center;margin-top:12px"><button id="cDemo" style="background:none;color:var(--green);font-weight:700;font-size:13.5px">Ver com dados de exemplo</button></p>'}
-  </div>`;
+    ${edit?'':'<p class="w-privacy">Sem mensalidade · Seus dados ficam só neste aparelho.</p><p style="text-align:center;margin-top:10px"><button id="cDemo" style="background:none;color:var(--green);font-weight:700;font-size:13.5px">Ver com dados de exemplo</button></p>'}
+  </div></div>`;
   document.querySelectorAll('#cMeta .chip').forEach(b=>b.onclick=()=>{meta=b.dataset.k;document.querySelectorAll('#cMeta .chip').forEach(x=>x.classList.toggle('on',x===b));if(!$('#cMetaNome').value)$('#cMetaNome').placeholder=METAS.find(m=>m[0]===meta)[1]});
   document.querySelectorAll('#cTema .chip').forEach(b=>b.onclick=()=>{tema=b.dataset.k;document.querySelectorAll('#cTema .chip').forEach(x=>x.classList.toggle('on',x===b))});
   document.querySelectorAll('#cFonte .chip').forEach(b=>b.onclick=()=>{fg=b.dataset.k==='on';document.querySelectorAll('#cFonte .chip').forEach(x=>x.classList.toggle('on',x===b))});
